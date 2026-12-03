@@ -1,0 +1,36 @@
+# Request Tracker of this project: the image the plugin builds from RT's code at its pinned commit, on the project's own
+# MariaDB (the container tool's db service), served at the project's address; the project's web container keeps the
+# mail catcher, which RT's mail goes to. Written by the Request Tracker builder of the workspace (the plugin's
+# docker-compose.request-tracker.yaml); build again rather than editing by hand.
+services:
+  web:
+    environment:
+      - HTTP_EXPOSE=8093:80,8025:8025
+      - HTTPS_EXPOSE=8457:80,8026:8025
+  request-tracker:
+    image: "${REQUEST_TRACKER_IMAGE}"
+    container_name: ddev-${DDEV_SITENAME}-request-tracker
+    # As the project's user (its UID and GID): RT's settings and what it writes beside its database (its Mason cache,
+    # its sessions) are the project's own, in the project folder.
+    user: "${DDEV_UID}:${DDEV_GID}"
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    restart: "no"
+    # One cgroup of its own: RT's server and its workers.
+    mem_limit: 1g
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /opt/rt6
+    command: ["bash", "/var/www/html/workspace-request-tracker/request-tracker-serve.sh"]
+    volumes:
+      - ${DDEV_APPROOT}:/var/www/html
+    environment:
+      VIRTUAL_HOST: ${DDEV_HOSTNAME}
+      HTTP_EXPOSE: "80:8080"
+      HTTPS_EXPOSE: "443:8080"
+      RT_SITE_CONFIG: /var/www/html/workspace-request-tracker/RT_SiteConfig.pm
+      HOME: /tmp

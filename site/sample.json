@@ -1,0 +1,88 @@
+{
+    "queue": "Webship site",
+    "private": "Webship private",
+    "custom_field": "Area",
+    "tickets": [
+        {
+            "subject": "The login page does not keep the user name",
+            "requestor": "requester",
+            "owner": "developer",
+            "status": "open",
+            "content": "After a wrong password the user name field is empty again.",
+            "cc": [
+                "owner"
+            ],
+            "area": "Interface",
+            "replies": [
+                {
+                    "author": "developer",
+                    "text": "Reproduced: the redirect clears the field."
+                },
+                {
+                    "author": "developer",
+                    "text": "The form posts to a page that forgets the field.",
+                    "comment": true
+                }
+            ]
+        },
+        {
+            "subject": "Exported reports have no date",
+            "requestor": "requester",
+            "status": "new",
+            "area": "Back end",
+            "content": "The CSV export of the ticket list has no column for the date it was created."
+        },
+        {
+            "subject": "Attachments larger than 2 MB fail",
+            "requestor": "requester",
+            "owner": "developer",
+            "status": "resolved",
+            "content": "An upload of a 3 MB file ends with an error page.",
+            "area": "Back end",
+            "attachment": {
+                "name": "upload-error.txt",
+                "content": "The upload stopped at 2 MB.\n",
+                "type": "text/plain"
+            },
+            "replies": [
+                {
+                    "author": "developer",
+                    "text": "Fixed with a larger upload limit."
+                },
+                {
+                    "author": "requester",
+                    "text": "Confirmed: a 3 MB file goes through now."
+                }
+            ]
+        },
+        {
+            "subject": "The upload error page has no way back",
+            "requestor": "owner",
+            "owner": "developer",
+            "status": "stalled",
+            "content": "The error page after a failed upload has no link back to the ticket.",
+            "depends_on": [
+                3
+            ],
+            "area": "Interface"
+        },
+        {
+            "subject": "A theme of another colour",
+            "requestor": "requester",
+            "status": "rejected",
+            "worker": "developer",
+            "content": "Could the site have a green theme?",
+            "refers_to": [
+                1
+            ]
+        },
+        {
+            "subject": "The release checklist of the site",
+            "requestor": "owner",
+            "owner": "owner",
+            "status": "open",
+            "private": true,
+            "content": "Only the owners and developers see this ticket."
+        }
+    ]
+}
