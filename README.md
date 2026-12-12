@@ -238,6 +238,10 @@ that cannot fail proves nothing.
 The logo is Request Tracker's own small logo, as RT's source ships it (`share/static/images/request-tracker-small-logo.svg`),
 under RT's licence, the GNU General Public License 2.0. It names the platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`).
