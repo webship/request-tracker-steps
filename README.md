@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/request-tracker-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/request-tracker-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/request-tracker-steps) · [GitHub](https://github.com/webship/request-tracker-steps) · [Issues](https://github.com/webship/request-tracker-steps/issues) · [Releases](https://github.com/webship/request-tracker-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/request-tracker-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Request Tracker (RT), the open-source ticket tracking system, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a ticket goes through:
@@ -129,6 +133,16 @@ npx cucumber-js tests/features/tickets.feature       # one feature
 CUCUMBER_TAGS=@permissions npx cucumber-js           # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/request-tracker-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-request-tracker`](https://webship.co/docs/webship-workspace/1.0.x/plugins/request-tracker) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-request-tracker#install).
+
 ## Steps
 
 ### Test content
@@ -198,6 +212,19 @@ Scenario: A requester sees its own ticket, and is refused someone else's
 - Name test content "Webship test …": the Workspace's `cmd-tools-request-tracker-cli.sh <site> --tidy` (or the build
   script's `TIDY_ONLY=1`) removes it for good.
 - A ticket an account may not see is answered with status 403, which the browser logs: give those scenarios `@js-off`.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Request Tracker (the build makes them with its own tools).
+
+| User | Role in Request Tracker | What they can do |
+| --- | --- | --- |
+| `owner` | privileged, AdminQueue + ticket rights | Administers queues, works every ticket |
+| `developer` | privileged (staff) | Works tickets |
+| `requester` | unprivileged (self service) | Creates and follows own tickets |
+| `viewer` | privileged, ShowTicket only | Reads tickets |
+
+Roles as Request Tracker documents them: https://docs.bestpractical.com/rt/6.0.3/ticket_metadata.html
 
 ## Test users
 
