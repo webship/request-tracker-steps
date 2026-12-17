@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/request-tracker-steps",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Cucumber step definitions for Request Tracker (RT), the open-source ticket tracking system, a pack for webship-js (Playwright and Cucumber): logging in and out and its refusal, creating a ticket, one ticket (its replies and comments, its status, its owner, its people, its links and custom fields), the searches, and what an account without the rights of a queue may not do. Test content is made and removed through the site's own REST2 API.",
   "main": "tests/step-definitions/request-tracker-helpers.js",
   "files": [
